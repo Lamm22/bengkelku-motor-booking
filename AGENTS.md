@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Login uses a username: map it to a synthetic email with `usernameToEmail` in `src/lib/booking.ts` for every auth call. Why: the owner wants username/password accounts, and auth requires an email.
+- Pages read and write data with the browser client under row-level security; reads are `queryOptions` in `src/lib/queries.ts`. Why: every rule (own bookings, admin-only changes) is enforced in the database, so no server functions are needed.
+- A booking stores its own copy of the service name, price and duration, filled by a database trigger. Why: deleting or repricing a service must not change booking history or revenue.
+- Booking status rules (client may only cancel a "menunggu" booking, admin may set any status) live in the `bookings_before_update` trigger; mirror them in `src/lib/booking.ts` only for the UI.
