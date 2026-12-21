@@ -85,7 +85,7 @@ export const registerSchema = z.object({
 });
 
 export const bookingSchema = z.object({
-  serviceId: z.string().uuid("Pilih layanan terlebih dahulu"),
+  serviceId: z.guid("Pilih layanan terlebih dahulu"),
   motorcycle: z
     .string()
     .trim()

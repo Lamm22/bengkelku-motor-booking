@@ -16,8 +16,7 @@ export interface NavItem {
 }
 
 const linkBase =
-  "inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground whitespace-nowrap";
-const linkActive = "bg-ink text-ink-foreground hover:bg-ink hover:text-ink-foreground";
+  "inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground whitespace-nowrap data-[status=active]:bg-ink data-[status=active]:text-ink-foreground";
 
 export function AppShell({
   session,
@@ -45,7 +44,6 @@ export function AppShell({
       key={item.to}
       to={item.to}
       className={linkBase}
-      activeProps={{ className: linkActive }}
       activeOptions={{ exact: item.exact ?? false, includeSearch: false }}
     >
       <item.icon className="size-4 shrink-0" aria-hidden="true" />

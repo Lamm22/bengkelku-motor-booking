@@ -37,7 +37,10 @@ export const Route = createFileRoute("/_authenticated/admin/booking")({
       ...(Number.isInteger(page) && page > 1 ? { page } : {}),
     };
   },
-  loaderDeps: ({ search }) => ({ status: search.status ?? "semua", page: search.page ?? 1 }),
+  loaderDeps: ({ search }): { status: BookingStatus | "semua"; page: number } => ({
+    status: search.status ?? "semua",
+    page: search.page ?? 1,
+  }),
   head: () => ({
     meta: pageMeta("Kelola Booking", "Lihat semua booking dan ubah status pengerjaannya.", {
       noindex: true,

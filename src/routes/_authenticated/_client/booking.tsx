@@ -82,6 +82,15 @@ function BookingPage() {
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  function clearError(key: string) {
+    setErrors((prev) => {
+      if (!(key in prev)) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  }
+
   const selected = services.find((s) => s.id === serviceId);
   const today = startOfToday();
   const isToday = date?.getTime() === today.getTime();
@@ -161,7 +170,10 @@ function BookingPage() {
         >
           <div className="space-y-1.5">
             <Label htmlFor="service">Layanan</Label>
-            <Select value={serviceId} onValueChange={setServiceId}>
+            <Select value={serviceId} onValueChange={(value) => {
+                setServiceId(value);
+                clearError("serviceId");
+              }}>
               <SelectTrigger id="service" className="h-11" aria-invalid={Boolean(errors["serviceId"])}>
                 <SelectValue placeholder="Pilih layanan" />
               </SelectTrigger>
@@ -185,7 +197,10 @@ function BookingPage() {
                 placeholder="cth. Honda Beat 2021"
                 maxLength={60}
                 value={motorcycle}
-                onChange={(e) => setMotorcycle(e.target.value)}
+                onChange={(e) => {
+                  setMotorcycle(e.target.value);
+                  clearError("motorcycle");
+                }}
                 aria-invalid={Boolean(errors["motorcycle"])}
               />
               <FieldError message={errors["motorcycle"]} />
@@ -198,7 +213,10 @@ function BookingPage() {
                 placeholder="cth. DD 1234 AB"
                 maxLength={15}
                 value={plate}
-                onChange={(e) => setPlate(e.target.value)}
+                onChange={(e) => {
+                  setPlate(e.target.value);
+                  clearError("plate");
+                }}
                 aria-invalid={Boolean(errors["plate"])}
               />
               <FieldError message={errors["plate"]} />
@@ -231,6 +249,7 @@ function BookingPage() {
                   disabled={{ before: today }}
                   onSelect={(value) => {
                     setDate(value);
+                    clearError("date");
                     setTime("");
                     setCalendarOpen(false);
                   }}
@@ -253,7 +272,10 @@ function BookingPage() {
                     role="radio"
                     aria-checked={active}
                     disabled={passed}
-                    onClick={() => setTime(slot)}
+                    onClick={() => {
+                      setTime(slot);
+                      clearError("time");
+                    }}
                     className={cn(
                       "h-10 cursor-pointer rounded-lg border text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-40",
                       active
